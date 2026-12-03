@@ -111,6 +111,12 @@ module Rouge
         end
       end
 
+      state :string do
+        rule %r/"/, Str, :pop!
+        rule %r/[^"\n]+/, Str
+        rule %r/\n/, Text, :pop!
+      end
+
       state :scope do
         mixin :whitespace
         rule %r(
